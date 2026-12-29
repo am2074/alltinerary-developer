@@ -1,0 +1,318 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Alltinerary Developer",
+    "contact": { "name": "Aardlam Studios" },
+    "version": "0.1.0-preview",
+    "description": "Local demonstration of a fictional match. No credentials required."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8787"
+    }
+  ],
+  "paths": {
+    "/v1/calendars/demo-match/events": {
+      "get": {
+        "summary": "Read the demo match as application/json",
+        "operationId": "getMatchEvents",
+        "parameters": [
+          {
+            "name": "If-None-Match",
+            "in": "header",
+            "description": "ETag from a previous response for this format.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Calendar snapshot",
+            "headers": {
+              "ETag": {
+                "description": "Validator for this exact representation.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Refresh-After": {
+                "description": "Seconds to wait before refreshing.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Data-Age-Seconds": {
+                "description": "Age of the observation in seconds.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Data-Stale": {
+                "description": "Whether the observation is stale.",
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Calendar"
+                },
+                "example": {
+                  "id": "demo-match",
+                  "events": [
+                    {
+                      "id": "match-001",
+                      "title": "Harbor FC vs Summit FC",
+                      "starts_at": "2030-06-15T18:00:00Z",
+                      "ends_at": "2030-06-15T20:00:00Z",
+                      "all_day": false,
+                      "state": "scheduled"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Unchanged. Reuse the previous body.",
+            "headers": {
+              "ETag": {
+                "description": "Validator for this exact representation.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Refresh-After": {
+                "description": "Seconds to wait before refreshing.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Data-Age-Seconds": {
+                "description": "Age of the observation in seconds.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Data-Stale": {
+                "description": "Whether the observation is stale.",
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unexpected query parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown calendar or path",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Only GET is supported",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/calendars/demo-match.ics": {
+      "get": {
+        "summary": "Read the demo match as text/calendar",
+        "operationId": "getMatchCalendar",
+        "parameters": [
+          {
+            "name": "If-None-Match",
+            "in": "header",
+            "description": "ETag from a previous response for this format.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Calendar snapshot",
+            "headers": {
+              "ETag": {
+                "description": "Validator for this exact representation.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Refresh-After": {
+                "description": "Seconds to wait before refreshing.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Data-Age-Seconds": {
+                "description": "Age of the observation in seconds.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Data-Stale": {
+                "description": "Whether the observation is stale.",
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "content": {
+              "text/calendar": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Unchanged. Reuse the previous body.",
+            "headers": {
+              "ETag": {
+                "description": "Validator for this exact representation.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Refresh-After": {
+                "description": "Seconds to wait before refreshing.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Data-Age-Seconds": {
+                "description": "Age of the observation in seconds.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Data-Stale": {
+                "description": "Whether the observation is stale.",
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unexpected query parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown calendar or path",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Only GET is supported",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Calendar": {
+        "type": "object",
+        "required": [
+          "id",
+          "events"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "title",
+                "starts_at",
+                "ends_at",
+                "all_day",
+                "state"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "starts_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "ends_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "all_day": {
+                  "type": "boolean"
+                },
+                "state": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+Alltinerary Developer · Local integration reference
+Alltinerary is owned by Aardlam Studios.
+
+Run Node.js 20+ from the project root. Start node mock/server.mjs in one terminal.
+In another terminal run node examples/javascript/read.mjs or python examples/python/read.py.
+To test independently run node --test tests/preview.test.mjs.
+
+Base URL http://127.0.0.1:8787
+GET /v1/calendars/demo-match/events
+GET /v1/calendars/demo-match.ics
+
+This is a fictional demonstration with no authentication and no hosted access.
+Do not send tokens, subscriber identifiers or query parameters to the demo.
+
+JSON sample
+{
+  "id": "demo-match",
+  "events": [
+    {
+      "id": "match-001",
+      "title": "Harbor FC vs Summit FC",
+      "starts_at": "2030-06-15T18:00:00Z",
+      "ends_at": "2030-06-15T20:00:00Z",
+      "all_day": false,
+      "state": "scheduled"
+    }
+  ]
+}
+
+Treat timestamps as UTC and the event id as stable. The iCalendar snapshot uses
+UID match-001@alltinerary.invalid and content type text/calendar. Importing
+the file once does not start a subscription.
+
+On 200 save the body and quoted ETag for that representation. Wait the number
+of seconds in X-Refresh-After. Send the exact ETag as If-None-Match when
+checking again. On 304 reuse the saved body. Check X-Data-Age-Seconds and
+X-Data-Stale on both responses. When the body is missing omit the validator.
+400 indicates an invalid request, 404 an unknown path, 405 a method other than GET.
+
+Shared server preview
+Run node examples/javascript/shared.mjs against the local demo.
+For an authorized server integration only, the proposed headers are
+Authorization: Bearer <server token>
+X-Calendar-Account: <account ID>
+X-Calendar-Delivery: shared
+
+Do not use those headers with the local mock. Never ship app credentials in a
+client. Check viewer access on every read. Share identical responses only
+within one account, calendar and format. Coalesce concurrent fetches and
+honor Retry-After on failures. Invalidate withdrawn content immediately.
+The server example is single-process. It does not provide login or billing.
+
+See openapi.json, docs/api.md and docs/shared-delivery.md for details.

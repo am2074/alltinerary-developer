@@ -1,0 +1,17 @@
+.env
+.env.*
+*.pem
+*.key
+*.jar
+*.class
+*.log
+__pycache__/
+.build/
+.swiftpm/
+node_modules/
+.DS_Store
+.idea/
+.vscode/
+Main
+main
+!examples/swift/main.swift
